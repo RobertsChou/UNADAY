@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNA DAY GLOBE INC - Food Distribution Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }git branch -M main
+        .hero-slide {
+            background-size: cover;
+            background-position: center;
+        }
+        .gradient-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        }
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #e53e3e;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+
+        /* Carousel Styles - Fixed */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            width: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            z-index: 20;
+        }
+
+        .carousel-nav:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .carousel-nav.prev {
+            left: 1rem;
+        }
+
+        .carousel-nav.next {
+            right: 1rem;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            z-index: 20;
+        }
+
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-indicator.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-red-600">UNA DAY GLOBE</div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-red-600 font-medium">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-red-600 font-medium">About</a>
+                    <a href="#products" class="text-gray-700 hover:text-red-600 font-medium">Products</a>
+                    <a href="#services" class="text-gray-700 hover:text-red-600 font-medium">Services</a>
+                    <a href="#contact" class="text-gray-700 hover:text-red-600 font-medium">Contact</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-gray-700 hover:text-red-600 font-medium">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-red-600 font-medium">About</a>
+                <a href="#products" class="text-gray-700 hover:text-red-600 font-medium">Products</a>
+                <a href="#services" class="text-gray-700 hover:text-red-600 font-medium">Services</a>
+                <a href="#contact" class="text-gray-700 hover:text-red-600 font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="relative h-screen overflow-hidden">
+        <div class="carousel-container h-full">
+            <div class="carousel-track h-full">
+                <!-- Slide 1 -->
+                <div class="carousel-slide hero-slide h-full" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80')">
+                    <div class="gradient-overlay absolute inset-0"></div>
+                    <div class="container mx-auto h-full flex items-center justify-center text-center px-4">
+                        <div class="text-white relative z-10 max-w-3xl">
+                            <h1 class="text-4xl md:text-6xl font-bold mb-6">Premium Food Distribution</h1>
+                            <p class="text-xl md:text-2xl mb-8">Delivering quality ingredients to restaurants and retailers nationwide</p>
+                            <a href="#products" class="inline-block bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300">Our Products</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-slide hero-slide h-full" style="background-image: url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80')">
+                    <div class="gradient-overlay absolute inset-0"></div>
+                    <div class="container mx-auto h-full flex items-center justify-center text-center px-4">
+                        <div class="text-white relative z-10 max-w-3xl">
+                            <h1 class="text-4xl md:text-6xl font-bold mb-6">Quality You Can Trust</h1>
+                            <p class="text-xl md:text-2xl mb-8">Sourcing the finest ingredients with rigorous quality standards</p>
+                            <a href="#about" class="inline-block bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300">About Us</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-slide hero-slide h-full" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80')">
+                    <div class="gradient-overlay absolute inset-0"></div>
+                    <div class="container mx-auto h-full flex items-center justify-center text-center px-4">
+                        <div class="text-white relative z-10 max-w-3xl">
+                            <h1 class="text-4xl md:text-6xl font-bold mb-6">Nationwide Delivery</h1>
+                            <p class="text-xl md:text-2xl mb-8">Reliable logistics ensuring fresh products reach you on time</p>
+                            <a href="#services" class="inline-block bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300">Our Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button class="carousel-nav prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-nav next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators">
+                <button class="carousel-indicator active" data-slide="0"></button>
+                <button class="carousel-indicator" data-slide="1"></button>
+                <button class="carousel-indicator" data-slide="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="section-title text-3xl font-bold text-gray-800">About UNA DAY GLOBE INC</h2>
+                    <p class="text-gray-600 mb-6">With over 20 years of experience in the food distribution industry, UNA DAY GLOBE INC has established itself as a trusted partner for restaurants, retailers, and food service providers across the nation.</p>
+                    <p class="text-gray-600 mb-6">Our commitment to quality, reliability, and customer satisfaction has made us a leading distributor of premium food products. We work directly with farmers and producers to ensure the freshest ingredients reach your kitchen.</p>
+                    <div class="flex space-x-4">
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-red-600 text-xl">20+</h3>
+                            <p class="text-gray-600">Years Experience</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-red-600 text-xl">500+</h3>
+                            <p class="text-gray-600">Products</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h3 class="font-bold text-red-600 text-xl">1000+</h3>
+                            <p class="text-gray-600">Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-lg overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Food distribution" class="w-full h-full object-cover">
+                        </div>
+                        <div class="rounded-lg overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Quality control" class="w-full h-full object-cover">
+                        </div>
+                        <div class="rounded-lg overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Warehouse" class="w-full h-full object-cover">
+                        </div>
+                        <div class="rounded-lg overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Delivery" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-gray-800 text-center">Our Products</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We offer a wide range of high-quality food products to meet the diverse needs of our clients.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Fresh Produce" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Fresh Produce</h3>
+                        <p class="text-gray-600 mb-4">Seasonal fruits and vegetables sourced directly from local farms.</p>
+                        <a href="#" class="text-red-600 font-medium hover:text-red-700">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Meat & Poultry" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Meat & Poultry</h3>
+                        <p class="text-gray-600 mb-4">Premium quality meats from trusted suppliers with strict quality control.</p>
+                        <a href="#" class="text-red-600 font-medium hover:text-red-700">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Dairy Products" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Dairy Products</h3>
+                        <p class="text-gray-600 mb-4">Fresh dairy products including milk, cheese, yogurt, and butter.</p>
+                        <a href="#" class="text-red-600 font-medium hover:text-red-700">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-gray-800 text-center">Our Services</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We provide comprehensive food distribution solutions tailored to your business needs.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-50 rounded-lg p-8 text-center">
+                    <div class="service-icon inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-full mb-6">
+                        <i class="fas fa-truck text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Nationwide Delivery</h3>
+                    <p class="text-gray-600">Reliable and timely delivery services across the country with temperature-controlled vehicles.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-50 rounded-lg p-8 text-center">
+                    <div class="service-icon inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-full mb-6">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Quality Assurance</h3>
+                    <p class="text-gray-600">Rigorous quality control processes to ensure all products meet the highest standards.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-50 rounded-lg p-8 text-center">
+                    <div class="service-icon inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-full mb-6">
+                        <i class="fas fa-headset text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Customer Support</h3>
+                    <p class="text-gray-600">Dedicated account managers and 24/7 support to address your needs and concerns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-gray-800 text-center">Contact Us</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Get in touch with us to discuss your food distribution needs.</p>
+
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Send us a message</h3>
+                        <form>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="name">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="email">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="message">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+                            </div>
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300 w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-10">
+                    <div class="bg-white rounded-lg shadow-md p-8 h-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-red-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Address</h4>
+                                    <p class="text-gray-600">18421 BUTTONWOOD LN  ROWLAND HGHTS, CA 91748</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-red-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Phone</h4>
+                                    <p class="text-gray-600">  630-456-6210</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-red-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Email</h4>
+                                    <p class="text-gray-600">office@unadayglobe.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-red-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Business Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Saturday: 9:00 AM - 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-4">UNA DAY GLOBE INC</h3>
+                    <p class="text-gray-400 max-w-md">Delivering quality food products with care and professionalism for over 10 years.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">About</a></li>
+                            <li><a href="#products" class="text-gray-400 hover:text-white transition duration-300">Products</a></li>
+                            <li><a href="#services" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-4">Products</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Fresh Produce</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Meat & Poultry</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Dairy Products</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Seafood</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Bakery Items</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-4">Connect With Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-gray-700 hover:bg-red-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 hover:bg-red-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 hover:bg-red-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 hover:bg-red-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 UNA DAY GLOBE INC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Carousel functionality - Fixed version
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.querySelector('.carousel-track');
+            const slides = Array.from(track.children);
+            const nextButton = document.querySelector('.carousel-nav.next');
+            const prevButton = document.querySelector('.carousel-nav.prev');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+
+            let currentSlide = 0;
+            let autoPlayInterval;
+
+            // Set initial position
+            const setSlidePosition = () => {
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                slides.forEach((slide, index) => {
+                    slide.style.left = slideWidth * index + 'px';
+                });
+            };
+
+            // Move to specific slide
+            const moveToSlide = (index) => {
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                track.style.transform = 'translateX(-' + (slideWidth * index) + 'px)';
+                currentSlide = index;
+                updateIndicators();
+            };
+
+            // Update indicators
+            const updateIndicators = () => {
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            };
+
+            // Next slide
+            const nextSlide = () => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                moveToSlide(currentSlide);
+            };
+
+            // Previous slide
+            const prevSlide = () => {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                moveToSlide(currentSlide);
+            };
+
+            // Next button event
+            nextButton.addEventListener('click', e => {
+                clearInterval(autoPlayInterval);
+                nextSlide();
+                startAutoPlay();
+            });
+
+            // Previous button event
+            prevButton.addEventListener('click', e => {
+                clearInterval(autoPlayInterval);
+                prevSlide();
+                startAutoPlay();
+            });
+
+            // Indicator click
+            indicators.forEach((indicator) => {
+                indicator.addEventListener('click', e => {
+                    clearInterval(autoPlayInterval);
+                    const slideIndex = parseInt(e.target.getAttribute('data-slide'));
+                    moveToSlide(slideIndex);
+                    startAutoPlay();
+                });
+            });
+
+            // Auto play
+            const startAutoPlay = () => {
+                autoPlayInterval = setInterval(() => {
+                    nextSlide();
+                }, 5000);
+            };
+
+            // Initialize
+            setSlidePosition();
+            startAutoPlay();
+
+            // Handle window resize
+            window.addEventListener('resize', setSlidePosition);
+        });
+    </script>
+</body>
+</html>
